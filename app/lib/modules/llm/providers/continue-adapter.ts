@@ -24,10 +24,11 @@
  *   embed       → tester
  */
 
-import type { LanguageModelV1 } from '@ai-sdk/provider';
+import type { LanguageModelV1 } from 'ai';
 import { BaseProvider } from '../base-provider';
-import type { ModelInfo, ProviderConfig } from '../base-provider';
-import type { AgentRole } from '../../agents/types';
+import type { ModelInfo, ProviderConfig } from '../types';
+import type { IProviderSetting } from '~/types/model';
+import type { AgentRole } from '../../../agents/types';
 
 // ─────────────────────────────────────────────────────────────
 // ROLE MAPPING
@@ -149,9 +150,9 @@ export class ContinueProviderAdapter extends BaseProvider {
 
   getModelInstance(_options: {
     model: string;
-    serverEnv: Record<string, string>;
-    apiKeys: Record<string, string>;
-    providerSettings?: Record<string, unknown>;
+    serverEnv?: Env;
+    apiKeys?: Record<string, string>;
+    providerSettings?: Record<string, IProviderSetting>;
   }): LanguageModelV1 {
     // TODO Phase 1: implement per-provider using Vercel AI SDK factories
     // e.g. createAnthropic(), createOpenAI(), createGoogleGenerativeAI()
@@ -161,9 +162,9 @@ export class ContinueProviderAdapter extends BaseProvider {
   }
 
   async getDynamicModels(
-    apiKeys: Record<string, string>,
-    _settings: Record<string, unknown>,
-    _serverEnv: Record<string, string>,
+    apiKeys?: Record<string, string>,
+    _settings?: IProviderSetting,
+    _serverEnv?: Record<string, string>,
   ): Promise<ModelInfo[]> {
     if (!this.descriptor.supportsDynamicModels) return [];
     // TODO Phase 1: call provider's /models API using apiKeys

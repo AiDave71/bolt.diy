@@ -27,6 +27,7 @@
     // vite takes care of building everything, not tsc
     "noEmit": true
   },
+  "exclude": ["node_modules", "functions"],
   "include": [
     "**/*.ts",
     "**/*.tsx",
